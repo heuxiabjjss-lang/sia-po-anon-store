@@ -12,6 +12,7 @@ let farmData = {
   farmTime: 0,
   gems: 0,
   shells: 0,
+  note: "รอรับข้อมูล",
   updatedAt: null
 };
 
@@ -27,7 +28,7 @@ app.get("/api/status", (req, res) => {
 });
 
 app.post("/api/status", (req, res) => {
-  const { status, rounds, farmTime, gems, shells } = req.body;
+  const { status, rounds, farmTime, gems, shells, note } = req.body;
 
   if (
     !["online", "offline"].includes(status) ||
@@ -44,7 +45,8 @@ app.post("/api/status", (req, res) => {
     farmTime,
     gems,
     shells,
-    updatedAt: new Date().toISOString()
+note: typeof note === "string" ? note.slice(0, 100) : "รับข้อมูลแล้ว",
+updatedAt: new Date().toISOString()
   };
 
   res.json({ success: true });
