@@ -124,5 +124,23 @@
   refreshStatus();
   setInterval(refreshStatus, 3000);
 </script>
+<script>
+const API_URL = "https://sia-po-anon-store22.onrender.com/api/status";
+
+async function loadFarmData() {
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) throw new Error("API error");
+
+    const data = await response.json();
+    console.log("Farm data:", data);
+  } catch (error) {
+    console.error("เชื่อมต่อ API ไม่สำเร็จ", error);
+  }
+}
+
+loadFarmData();
+setInterval(loadFarmData, 5000);
+</script>
 </body>
 </html>
