@@ -1,0 +1,14 @@
+
+{
+  "name": "sia-po-anon-api",
+  "version": "1.0.0",
+  "description": "Backend for Sia Po Anon website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
