@@ -100,32 +100,42 @@
 </main>
 
 <footer><div class="wrap">© 2026 ULQUIORRA TRACKER · Personal dashboard</div></footer>
+
 <script>
   const numberFormat = new Intl.NumberFormat("th-TH");
   const el = id => document.getElementById(id);
-  async function refreshStatus(){
-    try{
-      const response = await fetch("/api/status", {cache:"no-store"});
-      if(!response.ok) throw new Error("โหลดข้อมูลไม่สำเร็จ");
+  const API_URL = "https://sia-po-anon-store22.onrender.com/api/status";
+
+  async function refreshStatus() {
+    try {
+      const response = await fetch(API_URL, { cache: "no-store" });
+      if (!response.ok) throw new Error("API error");
+
       const data = await response.json();
-      el("rounds").textContent = numberFormat.format(data.rounds || 0);
-      el("gems").textContent = numberFormat.format(data.gems || 0);
-      el("shells").textContent = numberFormat.format(data.shells || 0);
-      el("note").textContent = data.note || "ไม่มีข้อความสถานะ";
-      const online = data.state === "online";
+
+      el("rounds").textContent = numberFormat.format(data.rounds ?? 0);
+      el("gems").textContent = numberFormat.format(data.gems ?? 0);
+      el("shells").textContent = numberFormat.format(data.shells ?? 0);
+
+      const online = data.status === "online";
       el("state").textContent = online ? "● ออนไลน์" : "● ออฟไลน์";
       el("state").classList.toggle("off", !online);
-      el("updated").textContent = data.updatedAt ? new Date(data.updatedAt).toLocaleString("th-TH") : "ยังไม่มีข้อมูล";
-    }catch(_error){
+
+      el("note").textContent = "เชื่อมต่อ Backend แล้ว";
+      el("updated").textContent = data.updatedAt
+        ? new Date(data.updatedAt).toLocaleString("th-TH")
+        : "รอข้อมูลจากระบบ";
+    } catch (error) {
       el("state").textContent = "● เชื่อมต่อไม่ได้";
       el("state").classList.add("off");
+      el("note").textContent = "ไม่สามารถเชื่อมต่อ Backend ได้";
     }
   }
+
   refreshStatus();
   setInterval(refreshStatus, 3000);
 </script>
-<script>
-const API_URL = "https://sia-po-anon-store22.onrender.com/api/status";
+  nst API_URL = "https://sia-po-anon-store22.onrender.com/api/status";
 
 async function loadFarmData() {
   try {
