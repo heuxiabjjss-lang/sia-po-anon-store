@@ -82,6 +82,7 @@
         <div class="stat"><span>จำนวนรอบ</span><strong id="rounds">0</strong></div>
         <div class="stat"><span>จำนวนเพชร</span><strong id="gems">0</strong></div>
         <div class="stat"><span>จำนวนหอย</span><strong id="shells">0</strong></div>
+        <div class="stat"><span>เวลาฟาร์ม (วินาที)</span><strong id="farmTime">0</strong></div>
       </div>
       <p class="note" id="note">รอรับข้อมูลจากระบบของคุณ</p>
       <p class="note">อัปเดตล่าสุด: <span id="updated">ยังไม่มีข้อมูล</span></p>
@@ -116,6 +117,7 @@
       el("rounds").textContent = numberFormat.format(data.rounds ?? 0);
       el("gems").textContent = numberFormat.format(data.gems ?? 0);
       el("shells").textContent = numberFormat.format(data.shells ?? 0);
+      el("farmTime").textContent = numberFormat.format(data.farmTime ?? 0);
 
       const online = data.status === "online";
       el("state").textContent = online ? "● ออนไลน์" : "● ออฟไลน์";
