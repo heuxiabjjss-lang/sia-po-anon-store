@@ -117,7 +117,15 @@
       el("rounds").textContent = numberFormat.format(data.rounds ?? 0);
       el("gems").textContent = numberFormat.format(data.gems ?? 0);
       el("shells").textContent = numberFormat.format(data.shells ?? 0);
-      el("farmTime").textContent = numberFormat.format(data.farmTime ?? 0);
+      const totalSeconds = data.farmTime ?? 0;
+const hours = Math.floor(totalSeconds / 3600);
+const minutes = Math.floor((totalSeconds % 3600) / 60);
+const seconds = totalSeconds % 60;
+
+el("farmTime").textContent =
+  [hours, minutes, seconds]
+    .map(value => String(value).padStart(2, "0"))
+    .join(":");
 
       const online = data.status === "online";
       el("state").textContent = online ? "● ออนไลน์" : "● ออฟไลน์";
